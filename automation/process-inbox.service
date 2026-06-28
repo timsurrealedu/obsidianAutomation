@@ -1,0 +1,7 @@
+[Unit]
+Description=Process Obsidian vault inbox (sort notes, sync calendar)
+
+[Service]
+Type=oneshot
+# Point this at where you put process-inbox-run.sh:
+ExecStart=__ABSOLUTE_PATH_TO__/process-inbox-run.sh
