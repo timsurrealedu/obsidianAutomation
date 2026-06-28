@@ -12,6 +12,15 @@ LOG="$VAULT/Captures/cron-run.log"
 
 cd "$VAULT"
 
+# Skip the (token-costing) claude run entirely if the inbox has only the empty
+# placeholder. Pure-awk check (no model cost) — exits 0 if a real item exists
+# under "## Unprocessed", 1 if it's just blank/dash placeholders. So empty
+# nights are free. A "real item" = any line that isn't blank or a lone "-".
+if ! awk '/## Unprocessed/{f=1;next} f{t=$0; sub(/^[[:space:]]*-?[[:space:]]*/,"",t); sub(/[[:space:]]+$/,"",t); if(t!="")found=1} END{exit found?0:1}' "$VAULT/inbox.md"; then
+  echo "===== $(date -Iseconds) inbox empty, skipping claude run =====" >> "$LOG"
+  exit 0
+fi
+
 {
   echo "===== $(date -Iseconds) starting process-inbox ====="
   "$CLAUDE" -p "Run the process-inbox skill on this vault. This is an automated nightly run with no user present: when unsure where something belongs, file it to Captures/ with #needs-filing rather than asking or guessing." \

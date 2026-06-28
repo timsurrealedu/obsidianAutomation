@@ -2,12 +2,14 @@
 name: process-inbox
 description: Sort everything dumped into the vault's inbox.md — photos, dictated/typed notes, dates, and fleeting thoughts — into proper Obsidian notes, push deadlines/events to Google Calendar, add links/tags, then clear the inbox. Use when the user says "process inbox", "sort my inbox", "process my notes", or on a scheduled nightly run.
 ---
+<!-- GENERATED COPY — do not edit here. Edit obsidianAutomation/skills/process-inbox/SKILL.md, then run sync-skill.sh. -->
 
 # Process Inbox
 
 Turn the raw dump in `inbox.md` into an organized vault + up-to-date calendar.
 Read `CLAUDE.md` in the vault root first — it defines this user's timezone, language(s),
-folder structure, and TODO format. Follow those, not any examples baked in here.
+folder structure, TODO format, and any **current term / active period** that new material
+defaults into. Follow those, not any examples baked in here.
 
 ## 0. Lock (prevent double-processing across machines)
 1. Check for `inbox.lock` in the vault root. If it exists and is newer than ~30 min, **stop** and tell the user another run may be in progress.
@@ -25,6 +27,7 @@ Go line by line. An item is one of:
 **A) Event / deadline / date** — contains a date, time, or scheduling words (exam, deadline, due, meeting, a day name, etc., in any of the user's languages).
   → Create a **Google Calendar** event using the timezone from `CLAUDE.md`. Use the stated time, or an all-day event if only a date is given. Title = the short description; extra detail → event description.
   → **Also** add a checkbox to the user's TODO file (path + format defined in `CLAUDE.md`). If the period/month file doesn't exist, create it, add `→ [[TODO]]` at the bottom, and list it under the `[[TODO]]` hub.
+  → **If the event names a known area** (per `CLAUDE.md`), also associate it with that area — see "Area keywords always win" in §3: a brief note in the area's folder **plus** a `[[link]]` under that area's hub.
   → Resolve relative dates against today's date from context.
 
 **B) Photo embed** — a line with `![[something.jpg/png/...]]`.
@@ -54,12 +57,20 @@ Go line by line. An item is one of:
   → If a keepable idea tied to a topic, append to the relevant note with a `[[link]]`, or create a short note in `Captures/`.
   → If vague/fleeting, append to `Captures/Fleeting.md` under today's date heading.
 
+**D) Standing rule / config** — a line that sets an *ongoing* instruction rather than content to file. Triggers: starts with "set rule:", "from now on", "going forward", "until further notice", or otherwise tells you how to behave on future runs (e.g. advancing the current term/semester).
+  → **Do not file or summarize it as a note**, and don't just obey it for this run and let it vanish when the inbox is cleared.
+  → **Persist it into the vault `CLAUDE.md`:** if it changes an existing rule, edit that line; otherwise append it under a `## Standing rules` section (create the section if absent).
+  → This is the **only** item type that edits `CLAUDE.md`. Report exactly what rule you set or changed.
+
 When genuinely unsure where something goes:
 - **On-demand run (user present):** ask the user.
 - **Scheduled/automated run:** file into `Captures/` with `#needs-filing` and move on.
 
 ## 3. Enrich
 - Add `[[wikilinks]]` to related notes and `#tags`. Link liberally; a link to a not-yet-existing note is fine.
+
+### Area keywords always win
+If a captured item mentions a **known area** (the areas defined in `CLAUDE.md`, e.g. a club/org and its divisions, or a course), that is an **explicit hint** (highest priority) — always file/link it under that area regardless of item type (event, photo, or note): a note in the area's folder **and** a `[[link]]` under the area's hub. **Never** send an area-tagged item to `Captures/`.
 
 ### Maintain the MOC (Map of Content) hub hierarchy
 Each area has a hub note **named exactly after the area** (so `[[Area Name]]` resolves to it) that

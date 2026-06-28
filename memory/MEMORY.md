@@ -1,3 +1,3 @@
 # Memory Index
 
-- [lifeOS Inbox System](lifeos-inbox-system.md) — capture-once/process-in-batches automation on Tim's Obsidian vault (inbox.md + process-inbox skill + nightly systemd timer)
+- [obsidianAutomation](obsidianAutomation.md) — capture-once/process-in-batches automation: the process-inbox skill + vault-template + nightly systemd timer (this repo). Distinct from the lifeOS superapp.
