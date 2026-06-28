@@ -15,15 +15,20 @@ Copy the contents of `vault-template/` into your vault root:
 ```
 cp -r vault-template/. "/path/to/Your Vault/"
 ```
-This adds: `inbox.md`, `CLAUDE.md`, `README - How to use.md`, and `.claude/skills/process-inbox/`.
+This adds: `inbox.md`, `Home.md`, `CLAUDE.md`, `README - How to use.md`, `Ideas/`, and all
+four Claude skills under `.claude/skills/`.
 Then create two helper folders:
 ```
 cd "/path/to/Your Vault" && mkdir -p Captures .inbox-archive
 ```
 
-## 2. Fill in CLAUDE.md
-Open `CLAUDE.md` in the vault and replace every `__PLACEHOLDER__`: your timezone, language(s),
-folder structure, and TODO path/format. This is what makes the skill match *your* vault.
+## 2. Configure CLAUDE.md
+
+**Option A (recommended):** open a terminal in the vault and run `claude`, then type `/setup`.
+Claude will ask you a few questions and fill in every placeholder automatically.
+
+**Option B:** open `CLAUDE.md` and replace every `__PLACEHOLDER__` manually — your timezone,
+language(s), folder structure, and TODO path/format.
 
 ## 3. Try it
 Open a terminal **in the vault folder** and run:
@@ -33,7 +38,21 @@ claude
 Put a test line in `inbox.md` (e.g. `meeting friday 3pm`), then tell Claude: **`process inbox`**.
 Check it created a calendar event + TODO and cleared the inbox.
 
-## 4. (Optional) Nightly auto-run — Linux/systemd
+Try the idea skill: **`/idea an app that reminds you to drink water`** and watch Claude research it.
+Run **`refresh home`** to see the `Home.md` dashboard update with live vault state.
+
+## 4. (Recommended) Web dashboard — no terminal needed
+So you don't have to open a TTY and type `process inbox` every time, run the local web UI:
+```
+cd frontend
+cp config.example.json config.json     # then edit: set "vault" to your vault folder
+node server.js                          # needs Node 18+
+```
+Open **http://127.0.0.1:4242**. You get buttons for capture, process inbox, research idea,
+weekly review, and find — with live output. To keep it always running, install the systemd
+user service (`frontend/dashboard.service`). Full details in **[frontend/README.md](frontend/README.md)**.
+
+## 5. (Optional) Nightly auto-run — Linux/systemd
 Cloud schedules can't see a local vault, so automate locally on the machine that's on most.
 1. Edit `automation/process-inbox-run.sh` — set `VAULT` and `CLAUDE` paths. `chmod +x` it.
 2. Edit `automation/process-inbox.service` — set the `ExecStart` path to that script.

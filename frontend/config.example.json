@@ -1,0 +1,6 @@
+{
+  "vault": "/absolute/path/to/Your Obsidian Vault",
+  "claudeBin": "claude",
+  "port": 4242,
+  "host": "127.0.0.1"
+}

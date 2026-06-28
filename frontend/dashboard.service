@@ -1,0 +1,17 @@
+[Unit]
+Description=Obsidian Vault Dashboard (local web UI for the inbox automation)
+After=network.target
+
+[Service]
+Type=simple
+# EDIT these for your machine:
+WorkingDirectory=/home/you/Documents/projects/lifeOS/frontend
+ExecStart=/usr/bin/node /home/you/Documents/projects/lifeOS/frontend/server.js
+Environment=VAULT=/home/you/Documents/Obsidian Vault
+Environment=CLAUDE_BIN=claude
+Environment=PORT=4242
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

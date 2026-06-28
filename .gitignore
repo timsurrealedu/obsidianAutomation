@@ -1,0 +1,14 @@
+# Frontend — local config holds an absolute vault path; keep it off git
+frontend/config.json
+
+# Node (in case anything ever gets added)
+node_modules/
+npm-debug.log*
+
+# Vault runtime artifacts (if a real vault ever lives alongside this repo)
+inbox.lock
+.inbox-archive/
+
+# OS noise
+.DS_Store
+Thumbs.db

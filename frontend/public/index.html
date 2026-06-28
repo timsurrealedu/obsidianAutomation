@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vault Dashboard 95</title>
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>" />
+</head>
+<body>
+  <div class="desktop-area">
+
+    <!-- System window (status / vault) -->
+    <div class="window span-3" id="systemWin">
+      <div class="title-bar">
+        <span class="title-bar-text">🧠 Vault Dashboard — [<span id="vaultPath">connecting…</span>]</span>
+        <div class="title-bar-controls">
+          <button aria-label="Minimize">_</button>
+          <button aria-label="Maximize">□</button>
+          <button aria-label="Close">✕</button>
+        </div>
+      </div>
+      <div class="window-body sysbar">
+        <span class="status">
+          <span class="dot" id="statusDot"></span>
+          <span id="statusText">…</span>
+        </span>
+        <button class="ghost" id="refreshBtn">↻ Refresh</button>
+      </div>
+    </div>
+
+    <div id="setupBanner" class="banner hidden"></div>
+
+    <div class="desktop">
+
+      <!-- Quick Capture -->
+      <div class="window span-2">
+        <div class="title-bar"><span class="title-bar-text">⚡ Quick Capture</span>
+          <div class="title-bar-controls"><button aria-label="Minimize">_</button><button aria-label="Maximize">□</button><button aria-label="Close">✕</button></div>
+        </div>
+        <div class="window-body">
+          <p class="muted">Dump anything — one thing per line. Lands in <code>inbox.md</code>; sorting happens when you process. (Ctrl+Enter to add)</p>
+          <textarea id="captureText" rows="3" placeholder="meeting friday 3pm&#10;buy birthday gift for mom&#10;random thought about the project"></textarea>
+          <div class="row">
+            <button class="primary" id="captureBtn">Add to inbox</button>
+            <span class="hint" id="captureHint"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Inbox -->
+      <div class="window">
+        <div class="title-bar"><span class="title-bar-text">📥 Inbox <span class="pill" id="inboxCount">0</span></span>
+          <div class="title-bar-controls"><button aria-label="Minimize">_</button><button aria-label="Maximize">□</button><button aria-label="Close">✕</button></div>
+        </div>
+        <div class="window-body">
+          <ul class="list" id="inboxList"><li class="muted">empty</li></ul>
+          <button class="action big" id="processBtn">▶ Process Inbox</button>
+        </div>
+      </div>
+
+      <!-- Idea -->
+      <div class="window">
+        <div class="title-bar"><span class="title-bar-text">💡 Research an Idea</span>
+          <div class="title-bar-controls"><button aria-label="Minimize">_</button><button aria-label="Maximize">□</button><button aria-label="Close">✕</button></div>
+        </div>
+        <div class="window-body">
+          <p class="muted">Captures it + searches the web (taken? demand? feasible?) → note in <code>Ideas/</code>.</p>
+          <input id="ideaText" type="text" placeholder="an app that reminds you to drink water" />
+          <button class="action" id="ideaBtn">Research idea →</button>
+        </div>
+      </div>
+
+      <!-- Find -->
+      <div class="window">
+        <div class="title-bar"><span class="title-bar-text">🔎 Find</span>
+          <div class="title-bar-controls"><button aria-label="Minimize">_</button><button aria-label="Maximize">□</button><button aria-label="Close">✕</button></div>
+        </div>
+        <div class="window-body">
+          <p class="muted">Ask a question; Claude searches the vault and answers (read-only).</p>
+          <input id="findText" type="text" placeholder="where did I write about graph theory?" />
+          <button class="action" id="findBtn">Search vault →</button>
+        </div>
+      </div>
+
+      <!-- Needs filing -->
+      <div class="window">
+        <div class="title-bar"><span class="title-bar-text">📌 Needs Filing <span class="pill" id="nfCount">0</span></span>
+          <div class="title-bar-controls"><button aria-label="Minimize">_</button><button aria-label="Maximize">□</button><button aria-label="Close">✕</button></div>
+        </div>
+        <div class="window-body">
+          <ul class="list" id="nfList"><li class="muted">nothing pending</li></ul>
+        </div>
+      </div>
+
+      <!-- Idea bank -->
+      <div class="window">
+        <div class="title-bar"><span class="title-bar-text">🗂️ Idea Bank <span class="pill" id="ideaCount">0</span></span>
+          <div class="title-bar-controls"><button aria-label="Minimize">_</button><button aria-label="Maximize">□</button><button aria-label="Close">✕</button></div>
+        </div>
+        <div class="window-body">
+          <ul class="list ideas" id="ideaList"><li class="muted">no ideas yet</li></ul>
+        </div>
+      </div>
+
+      <!-- More -->
+      <div class="window">
+        <div class="title-bar"><span class="title-bar-text">🛠️ Tools</span>
+          <div class="title-bar-controls"><button aria-label="Minimize">_</button><button aria-label="Maximize">□</button><button aria-label="Close">✕</button></div>
+        </div>
+        <div class="window-body tools">
+          <button class="action" id="reviewBtn">📅 Weekly review</button>
+          <button class="action" id="homeBtn">🏠 Refresh Home note</button>
+        </div>
+      </div>
+
+      <!-- Recent activity -->
+      <div class="window span-2">
+        <div class="title-bar"><span class="title-bar-text">🕒 Recent Activity</span>
+          <div class="title-bar-controls"><button aria-label="Minimize">_</button><button aria-label="Maximize">□</button><button aria-label="Close">✕</button></div>
+        </div>
+        <div class="window-body">
+          <ul class="list log" id="logList"><li class="muted">no log yet</li></ul>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Console (MS-DOS Prompt) -->
+    <div class="window console hidden span-3" id="console">
+      <div class="title-bar">
+        <span class="title-bar-text">🖥️ Claude — <span id="consoleTitle">Output</span></span>
+        <div class="title-bar-controls">
+          <span class="spinner hidden" id="spinner"></span>
+          <button aria-label="Close" id="consoleClose">✕</button>
+        </div>
+      </div>
+      <div class="window-body dos">
+        <pre id="consoleOut"></pre>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Start menu -->
+  <div class="start-menu hidden" id="startMenu">
+    <div class="start-strip">Vault<b>95</b></div>
+    <ul>
+      <li data-act="process">📥 &nbsp;Process Inbox</li>
+      <li data-act="review">📅 &nbsp;Weekly Review</li>
+      <li data-act="home">🏠 &nbsp;Refresh Home Note</li>
+      <li class="sep"></li>
+      <li data-act="refresh">↻ &nbsp;Refresh State</li>
+      <li data-act="about">ℹ️ &nbsp;About…</li>
+    </ul>
+  </div>
+
+  <!-- Taskbar -->
+  <div class="taskbar">
+    <button class="start-btn" id="startBtn"><span class="start-logo">🧠</span> Start</button>
+    <div class="task-divider"></div>
+    <div class="task-buttons" id="taskButtons"></div>
+    <div class="tray"><span class="clock" id="clock">--:--</span></div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -75,6 +75,8 @@ e.g. `note → course hub → semester/parent hub → top-level hub`. Whenever y
 ## 4. Log + clear
 - Append a one-line summary per item to `Captures/Inbox Log.md` under a `## <YYYY-MM-DD>` heading.
 - Reset `inbox.md` to its empty template (header + an empty `- ` under `## Unprocessed`).
+- If `Home.md` exists, refresh its `## Pending` section so the dashboard reflects the new state
+  (inbox now empty, updated needs-filing/upcoming counts) — see the `refresh-home` skill.
 
 ## 5. Release lock + report
 - Delete `inbox.lock`.

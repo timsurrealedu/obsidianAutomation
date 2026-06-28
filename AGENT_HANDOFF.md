@@ -19,10 +19,25 @@ dump bucket → a `process-inbox` skill sorts entries into notes, Google Calenda
    injected text, so the nightly job only gets Edit/Write/Read/Bash + calendar create.
 
 ## What's built
-- `vault-template/` — drop-in for any vault: `CLAUDE.md` (templated house rules), `inbox.md`,
-  `README - How to use.md`, and `.claude/skills/process-inbox/SKILL.md` (generalized; reads all
-  user specifics from `CLAUDE.md`).
+- `vault-template/` — drop-in for any vault:
+  - `CLAUDE.md` — templated house rules (fill in placeholders, or use `/setup`)
+  - `inbox.md` — the dump bucket
+  - `Home.md` — welcome dashboard with quick links + refreshable pending section
+  - `Ideas/Ideas.md` — Ideas MOC hub
+  - `README - How to use.md`
+  - `.claude/skills/process-inbox/SKILL.md` — sorts inbox into notes + calendar
+  - `.claude/skills/idea/SKILL.md` — `/idea` skill: captures + researches an idea via web search, writes a full research note to `Ideas/`
+  - `.claude/skills/refresh-home/SKILL.md` — `refresh home`: updates Home.md with live inbox count, needs-filing items, upcoming TODOs, and recent notes
+  - `.claude/skills/setup/SKILL.md` — `/setup` wizard: asks questions interactively and fills in all CLAUDE.md placeholders
+  - `.claude/skills/weekly-review/SKILL.md` — `weekly review`: summarizes the last 7 days into `Reviews/<YYYY>-W<ww> Review.md` (notes touched, TODOs done/open/overdue, ideas, suggested focus)
+  - `.claude/skills/find/SKILL.md` — `find`: read-only natural-language vault search that answers with `[[citations]]`, never writes
+- `frontend/` — **zero-dependency local web dashboard** (the "no TTY" frontend):
+  - `server.js` — Node built-ins only (http/fs/child_process); serves the UI + a small JSON/stream API. `GET /api/state` reads vault state; `POST /api/capture` appends to inbox; `POST /api/run` spawns `claude -p` for a tool-scoped task and streams stdout back (chunked) to the browser.
+  - `public/` — `index.html` + `style.css` + `app.js` (dark Obsidian-purple UI, live panels, streaming console).
+  - Config via `frontend/config.json` (gitignored — holds absolute vault path) or env vars `VAULT`/`CLAUDE_BIN`/`PORT`. Binds 127.0.0.1. One AI run at a time (`busy` flag). Each task is tool-scoped exactly like the nightly script; `find` is read-only.
+  - `dashboard.service` — optional systemd user unit to keep it running. `README.md` — usage.
 - `automation/` — systemd user service+timer + scoped wrapper script for a nightly local run.
+- `.gitignore` — keeps `frontend/config.json`, `inbox.lock`, `.inbox-archive/` out of git.
 - `SETUP.md`, `README.md` — install + overview.
 
 ## Key decisions (and why)
@@ -52,6 +67,12 @@ dump bucket → a `process-inbox` skill sorts entries into notes, Google Calenda
    overview.
 4. An "all-in-one app" was discussed but deliberately deferred until the skill proves what's
    actually needed.
+5. `/idea` skill currently does web searches during the Claude session — no persistent cache.
+   A future improvement could store the research date and re-research on demand with `refresh idea`.
+6. `refresh-home` reads TODO files by path pattern from `CLAUDE.md` — works as long as the path
+   is filled in. If the user skips setup, the skill should degrade gracefully.
+7. The `Home.md` `## Pending` and `## Recent Notes` sections are updated by string replacement —
+   fragile if the user edits those comments. A more robust approach would be front-matter metadata.
 
 ## How to continue
 - Generalize, don't hardcode: anything user-specific belongs in the vault's `CLAUDE.md`, not in
