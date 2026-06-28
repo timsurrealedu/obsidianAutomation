@@ -19,6 +19,8 @@ Tim is building a personal AI life-OS around his Obsidian vault at `/home/timsur
 
 Photo course-inference: skill infers which course a photo belongs to via explicit hint → visual content → topic-match against existing course notes → recency tie-breaker; falls back to `Captures/#needs-filing` only when genuinely unsure.
 
+**Graph/MOC structure (2026-06-28):** vault uses a hub-note tree split into two separate top-level domains — `[[University]]` (→ `[[BINUS]]` → `[[SEM 1]]`/`[[SEM 2]]` → course hubs; plus `[[BNCC]]`) and `[[Personal]]` (→ `[[TODO]]` → month files; journal; config). Every note links up its chain; never mix personal into University or vice-versa. Skill auto-maintains: new course/semester/month creates its hub and links up to its parent. A portable generalized copy of the whole system lives at `/home/timsurreal/Documents/projects/lifeOS/` (vault-template + automation + SETUP/README/AGENT_HANDOFF + memory copy).
+
 **Verified 2026-06-28:** headless `claude -p` nightly run works AND reaches the Google Calendar connector (created a real event end-to-end).
 
 **Open items:** (1) confirm `.claude/` dotfolder actually syncs to Windows via the Drive plugin — if not, copy SKILL.md manually. (2) `loginctl enable-linger` not yet set, so timer only runs while logged in.

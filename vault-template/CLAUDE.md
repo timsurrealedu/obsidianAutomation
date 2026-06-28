@@ -23,7 +23,23 @@ Describe your real folders so the skill files things correctly. Example:
 - `__AREA_2__/` — e.g. a club/org with division subfolders.
 - `Captures/` — landing spot for items with no obvious home; tag `#needs-filing`.
 - `.inbox-archive/` — raw copies of processed inbox text (safety net).
-- Each course/area has a **MOC hub note named exactly after it** (so `[[Area Name]]` resolves to it).
+
+### MOC hub hierarchy (drives the graph)
+Each area has a **MOC hub note named exactly after it** (so `[[Area Name]]` resolves to it).
+Group hubs into **separate top-level domains so unrelated spheres of life don't tangle** in the
+graph. Define your own; a common shape:
+
+```
+[[__DOMAIN_1__]]            (e.g. University)        [[__DOMAIN_2__]]   (e.g. Personal)
+├── [[__AREA__]]            (e.g. a degree/org)      ├── [[TODO]] → [[<Month>]] ...
+│   └── [[__SUBAREA__]] ... (e.g. semester→course)  └── [[__PERSONAL_AREA__]] (journal, config…)
+```
+
+Rules:
+- Every note links **up** the chain: note → area hub → … → domain hub.
+- A monthly/period TODO file links up to a `[[TODO]]` hub (which sits under the personal/life domain).
+- **Never mix one domain's notes into another's tree.**
+- When adding a new level (area, sub-area, month), create its hub, link it to its parent, and list it under that parent.
 
 ## Writing style
 - Match __YOUR NAME__'s existing notes: __DESCRIBE STYLE__ (e.g. casual, **bold** for key points, bulleted lists).

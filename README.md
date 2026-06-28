@@ -1,4 +1,4 @@
-# lifeOS — capture-once knowledge automation for Obsidian
+# Obsidian Automation — capture-once knowledge automation for Obsidian
 
 Turn a single inbox into an organized, self-maintaining second brain. You dump anything —
 typed notes, dictated voice, whiteboard/slide photos, dates — into one `inbox.md`. Claude Code

@@ -24,7 +24,7 @@ Go line by line. An item is one of:
 
 **A) Event / deadline / date** — contains a date, time, or scheduling words (exam, deadline, due, meeting, a day name, etc., in any of the user's languages).
   → Create a **Google Calendar** event using the timezone from `CLAUDE.md`. Use the stated time, or an all-day event if only a date is given. Title = the short description; extra detail → event description.
-  → **Also** add a checkbox to the user's TODO file (path + format defined in `CLAUDE.md`). Create the month/period file if missing.
+  → **Also** add a checkbox to the user's TODO file (path + format defined in `CLAUDE.md`). If the period/month file doesn't exist, create it, add `→ [[TODO]]` at the bottom, and list it under the `[[TODO]]` hub.
   → Resolve relative dates against today's date from context.
 
 **B) Photo embed** — a line with `![[something.jpg/png/...]]`.
@@ -38,9 +38,16 @@ Go line by line. An item is one of:
   4. **Recency tie-breaker** — if two areas fit, prefer the one with the most recently modified note.
 
   **Confidence rule:**
-  - **Confident** → file into that area's notes folder (per the structure in `CLAUDE.md`), as the next session/dated note. State *why* you chose it in the report.
+  - **Confident** → file into that area's notes folder (per the structure in `CLAUDE.md`) using the **per-topic convention** below. State *why* you chose it in the report.
   - **Unsure** → create `Captures/<YYYY-MM-DD> <short-title>.md`, tag `#needs-filing`, and note your best guess so the user fixes it in one move. Never guess into an area you're not confident about.
   - On a scheduled/automated run, same rule — infer when confident, fall back to `Captures/` when not; do not ask.
+
+  **Note filing convention — ONE NOTE PER TOPIC:**
+  - Split by **topic, not by photo or whole session.** Two topics in one class → two notes.
+  - **If a note for this topic already exists** in the area, **append** to it (dated sub-heading) — don't duplicate.
+  - **Filename:** `Session <N> — <Topic>.md` when the session/sequence number is clearly determinable; if ambiguous, **date-stamp instead**: `Session <YYYY-MM-DD> — <Topic>.md`. Never ask about the number — fall back to the date.
+  - Inside: an H1 of the topic, summary in the vault style, footer `→ [[Area]]`. Add the note as a `[[link]]` in the area's MOC.
+  - **Splitting is a judgment call.** Default to splitting clearly-distinct topics; keep borderline/related material together. **An explicit user instruction always wins** — if the inbox line or the live user says "keep this as one note", "these are one topic", or "split into X", obey that over auto-splitting.
 
 **C) Thought / idea / note**
   → If actionable ("email X", "buy Y"), add to the TODO file (no date → an "## Undated" section).
@@ -54,12 +61,16 @@ When genuinely unsure where something goes:
 ## 3. Enrich
 - Add `[[wikilinks]]` to related notes and `#tags`. Link liberally; a link to a not-yet-existing note is fine.
 
-### Maintain the MOC (Map of Content) hubs
-Each course/area should have a hub note **named exactly after the area** (so `[[Area Name]]` resolves to it) that drives the graph view. Whenever you create/update a note in an area:
-1. Add a `[[link]]` to the new note under the right section of its MOC. Append, don't reorder.
-2. Make the note link **back** to its MOC (e.g. footer `→ [[Area Name]]`) so the graph clusters.
-3. If the area has **no MOC yet**, create one named after the area, then link it.
-- Always prefer linking to the hub name so clusters stay tight.
+### Maintain the MOC (Map of Content) hub hierarchy
+Each area has a hub note **named exactly after the area** (so `[[Area Name]]` resolves to it) that
+drives the graph view. Hubs can nest into a tree (see the structure described in `CLAUDE.md`),
+e.g. `note → course hub → semester/parent hub → top-level hub`. Whenever you create/update a note:
+1. Add a `[[link]]` to it under the right section of its hub. Append, don't reorder.
+2. Make the note link **back** to its hub (footer `→ [[Area Name]]`) so the graph clusters.
+3. **Keep the chain intact going up:** if a hub at any level doesn't exist, create it (named after
+   that level), link it down to its children and up to its parent (`→ [[Parent]]`), and list it
+   under the parent hub. Top-level areas have no parent.
+- Always link to hub *names*, never file paths, so links resolve to the hubs.
 
 ## 4. Log + clear
 - Append a one-line summary per item to `Captures/Inbox Log.md` under a `## <YYYY-MM-DD>` heading.

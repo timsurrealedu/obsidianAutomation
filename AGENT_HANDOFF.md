@@ -33,6 +33,10 @@ dump bucket → a `process-inbox` skill sorts entries into notes, Google Calenda
   into the wrong area).
 - **MOC hubs:** one note named exactly after each area, so `[[Area]]` resolves to it; the skill
   links new notes both into the MOC and back, forming graph clusters.
+- **Hub hierarchy + domain separation:** hubs nest into a tree and roll up into separate
+  top-level **domains** (e.g. University vs Personal) so unrelated life-spheres don't tangle in
+  the graph. Monthly TODO files link up to a `[[TODO]]` hub. Skill maintains the chain (note →
+  area → … → domain) and creates missing hubs at any level. Never mix domains.
 - **Scheduling is local, not cloud:** cloud agents can't see a local vault.
 
 ## Verified
